@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TourPage, getRelatedTours, tourHref } from '@/data/tours';
-import { CONTACT } from '@/data/site';
+import { CONTACT, HERO_POSTER, HERO_VIDEO, HERO_VIDEO_HD } from '@/data/site';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeTour, tourLabelFromNav, isSuperPackageCategory } from '@/i18n/tours';
@@ -59,8 +59,9 @@ export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
       {/* Hero */}
       <section className="relative min-h-[60vh] flex items-end overflow-hidden pt-28">
         {isSuperPackageCategory(tour.category) ? (
-          <video autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover scale-105">
-            <source src="/videos/hero.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline poster={HERO_POSTER} className="absolute inset-0 h-full w-full object-cover scale-105">
+            <source src={HERO_VIDEO} type="video/mp4" media="(min-width: 768px)" />
+            <source src={HERO_VIDEO_HD} type="video/mp4" />
           </video>
         ) : (
           <Image src={tour.heroImage} alt={tour.title} fill className="object-cover object-center" priority />

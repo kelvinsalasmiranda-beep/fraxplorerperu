@@ -1,11 +1,29 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { CONTACT, HERO_VIDEO } from '@/data/site';
+import { CONTACT, HERO_AUDIO, HERO_POSTER, HERO_VIDEO, HERO_VIDEO_HD, HERO_YT_ID } from '@/data/site';
 import { useLanguage } from '@/context/LanguageContext';
 import { bookingWhatsAppText, openWhatsApp } from '@/lib/whatsapp';
+
+type YTPlayer = {
+  mute: () => void;
+  unMute: () => void;
+  playVideo: () => void;
+  setVolume: (n: number) => void;
+  destroy: () => void;
+};
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (id: string, opts: Record<string, unknown>) => YTPlayer;
+      PlayerState: { ENDED: number };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
 
 export default function Hero() {
   const { t, locale } = useLanguage();
@@ -13,12 +31,103 @@ export default function Hero() {
   const [destination, setDestination] = useState(search.destinations[0].value);
   const [tourType, setTourType] = useState(search.types[0].value);
   const [duration, setDuration] = useState(search.durations[0].value);
+  const [soundOn, setSoundOn] = useState(false);
+  const [ytReady, setYtReady] = useState(false);
+  const playerRef = useRef<YTPlayer | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     setDestination(t.hero.search.destinations[0].value);
     setTourType(t.hero.search.types[0].value);
     setDuration(t.hero.search.durations[0].value);
   }, [locale, t.hero.search]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    function createPlayer() {
+      if (cancelled || !window.YT?.Player) return;
+      playerRef.current = new window.YT.Player('hero-yt-player', {
+        videoId: HERO_YT_ID,
+        width: '100%',
+        height: '100%',
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          loop: 1,
+          playlist: HERO_YT_ID,
+          fs: 0,
+          disablekb: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          origin: typeof window !== 'undefined' ? window.location.origin : undefined,
+          start: 18,
+        },
+        events: {
+          onReady: (event: { target: YTPlayer }) => {
+            if (cancelled) return;
+            event.target.mute();
+            event.target.playVideo();
+            event.target.setVolume(55);
+          },
+          onStateChange: (event: { data: number; target: YTPlayer }) => {
+            if (event.data === 1) setYtReady(true);
+            if (event.data === window.YT?.PlayerState.ENDED) event.target.playVideo();
+          },
+          onError: () => {
+            if (!cancelled) setYtReady(false);
+          },
+        },
+      });
+    }
+
+    if (window.YT?.Player) {
+      createPlayer();
+    } else {
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        previous?.();
+        createPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      audioRef.current?.pause();
+      try {
+        playerRef.current?.destroy();
+      } catch {
+        /* already gone */
+      }
+      playerRef.current = null;
+      const host = document.getElementById('hero-yt-host');
+      if (host) host.innerHTML = '<div id="hero-yt-player" class="h-full w-full"></div>';
+    };
+  }, []);
+
+  function toggleSound() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (soundOn) {
+      audio.pause();
+      playerRef.current?.mute();
+      setSoundOn(false);
+      return;
+    }
+    audio.volume = 0.42;
+    audio.play().catch(() => {});
+    setSoundOn(true);
+  }
 
   function sendToWhatsApp(nextDestination = destination) {
     const text = bookingWhatsAppText(search.whatsappIntro, search.whatsappAsk, [
@@ -35,27 +144,38 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative min-h-[100dvh] w-full overflow-hidden bg-[#007a86]">
+    <section className="relative min-h-[100dvh] w-full overflow-hidden bg-[#041416]">
       <Image
-        src="/images/web/machupicchu-hq-6.jpg"
+        src={HERO_POSTER}
         alt="Machu Picchu"
         fill
         priority
         className="object-cover object-center"
         sizes="100vw"
       />
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="/images/web/machupicchu-hq-6.jpg"
-        className="absolute inset-0 h-full w-full object-cover"
+
+      {!ytReady && (
+        <video autoPlay muted loop playsInline poster={HERO_POSTER} className="absolute inset-0 h-full w-full object-cover">
+          <source src={HERO_VIDEO} type="video/mp4" media="(min-width: 768px)" />
+          <source src={HERO_VIDEO_HD} type="video/mp4" />
+        </video>
+      )}
+
+      <div
+        className={`pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-[180%] min-h-[120vw] min-w-[100%] -translate-x-1/2 -translate-y-1/2 scale-[1.18] transition-opacity duration-700 ${
+          ytReady ? 'opacity-100' : 'opacity-0'
+        }`}
+        aria-hidden
       >
-        <source src={HERO_VIDEO} type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-[#14b8c9]/25" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#006372]/35 via-transparent to-[#006372]/45" />
+        <div id="hero-yt-host" className="h-full w-full">
+          <div id="hero-yt-player" className="h-full w-full" />
+        </div>
+      </div>
+
+      <audio ref={audioRef} src={HERO_AUDIO} loop preload="none" />
+
+      <div className="absolute inset-0 bg-black/25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-[#00343a]/55" />
 
       <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-28 sm:pt-32">
         <motion.div
@@ -191,6 +311,25 @@ export default function Hero() {
           {t.hero.cta} · WhatsApp {CONTACT.whatsapp1.replace(/^51/, '+51 ')}
         </p>
       </div>
+
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-pressed={soundOn}
+        aria-label={soundOn ? t.hero.soundOff : t.hero.soundOn}
+        className="absolute bottom-6 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-black/60 sm:bottom-8 sm:left-6"
+      >
+        {soundOn ? (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
+            <path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
+            <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v2.18l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4 9.91 6.09 12 8.18V4z" />
+          </svg>
+        )}
+        {soundOn ? t.hero.soundOff : t.hero.soundOn}
+      </button>
     </section>
   );
 }

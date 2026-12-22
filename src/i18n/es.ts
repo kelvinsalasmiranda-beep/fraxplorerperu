@@ -155,6 +155,8 @@ export const es: Dictionary = {
     cta: '✈ Reserva ahora',
     viewTours: 'Ver tours ↓',
     scroll: 'Scroll',
+    soundOn: 'Activar sonido',
+    soundOff: 'Pausar sonido',
     search: {
       destinationLabel: 'Destino en Perú',
       typeLabel: 'Tipo de tour',

@@ -98,6 +98,8 @@ export type Dictionary = {
     cta: string;
     viewTours: string;
     scroll: string;
+    soundOn: string;
+    soundOff: string;
     search: {
       destinationLabel: string;
       typeLabel: string;

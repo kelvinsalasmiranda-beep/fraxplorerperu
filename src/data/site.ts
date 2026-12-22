@@ -328,7 +328,21 @@ export const FAQ = [
   },
 ];
 
-export const HERO_VIDEO = '/videos/hero.mp4';
+/** Foto inmediata de Machu Picchu mientras carga el video. */
+export const HERO_POSTER = '/images/web/machupicchu-hq-6.jpg';
+
+/** Video 8K de Machu Picchu (YouTube) — el navegador elige 8K/4K según la pantalla. */
+export const HERO_YT_ID = '3UH9qwZzCtE';
+export const HERO_YT_URL = `https://www.youtube.com/watch?v=${HERO_YT_ID}`;
+
+/** Video UHD de Machu Picchu por enlace (Pexels 4K/1080p) si YouTube no carga. */
+export const HERO_VIDEO =
+  'https://videos.pexels.com/video-files/29837360/12813738_2560_1440_60fps.mp4';
+export const HERO_VIDEO_HD =
+  'https://videos.pexels.com/video-files/29837360/12813737_1920_1080_60fps.mp4';
+
+/** Música andina (Pixabay, libre). El video sigue; este archivo se pausa solo. */
+export const HERO_AUDIO = '/audio/andes-hero.mp3';
 
 export const FACEBOOK_VIDEOS = {
   pageUrl: CONTACT.facebook,
@@ -349,9 +363,9 @@ export const FEATURED_VIDEOS: FeaturedVideo[] = [
   {
     title: 'Perú te espera',
     description: 'Descubre paisajes únicos con FraXplorer Perú',
-    type: 'local',
-    src: '/videos/hero.mp4',
-    poster: '/images/portada.jpg',
+    type: 'youtube',
+    href: HERO_YT_URL,
+    poster: HERO_POSTER,
   },
   {
     title: 'Tours en Cusco',
