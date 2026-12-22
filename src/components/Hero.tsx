@@ -177,7 +177,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/25" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-[#00343a]/55" />
 
-      <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-28 sm:pt-32">
+      <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center px-4 pb-24 pt-28 sm:pb-28 sm:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -317,7 +317,7 @@ export default function Hero() {
         onClick={toggleSound}
         aria-pressed={soundOn}
         aria-label={soundOn ? t.hero.soundOff : t.hero.soundOn}
-        className="absolute bottom-6 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-black/60 sm:bottom-8 sm:left-6"
+        className="absolute bottom-16 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-black/60 sm:bottom-[4.5rem] sm:left-6"
       >
         {soundOn ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>

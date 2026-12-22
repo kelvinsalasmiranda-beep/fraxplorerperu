@@ -21,8 +21,12 @@ export default function HomePageClient() {
   return (
     <>
       {showIntro && <WelcomeIntro onComplete={dismissIntro} />}
-      <Hero />
-      <MarqueeBanner />
+      <div className="relative">
+        <Hero />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+          <MarqueeBanner />
+        </div>
+      </div>
       <Features />
       <Stories />
       <ToursCarousel />
