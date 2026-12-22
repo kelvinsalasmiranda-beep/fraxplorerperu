@@ -12,11 +12,12 @@ const GENERIC_WHY_IMAGES = [
 /** Carrusel «¿Por qué reservar?» — fotos específicas del sitio live por tour */
 const TOUR_WHY_BOOK_OVERRIDES: Record<string, string[]> = {
   'city-tour-medio-dia': [
-    '/images/6b0e3434bbe01745289f4491408b1eab-819x1024.jpg',
-    '/images/9b05f0fdf89824318a168dfff5be7798.jpg',
-    '/images/c71ae50025b786242292dbd09e83e1f9.jpg',
-    '/images/c0147acaeadf2532c8d2de8f70888baf-1.jpg',
-    '/images/322ea6b83c34a8a85a8202d8d04a3b7b.jpg',
+    '/images/web/cusco-hq-3.jpg',
+    '/images/tours/city-tour-cusco.jpg',
+    '/images/1.jpg',
+    '/images/2.jpg',
+    '/images/4.jpg',
+    '/images/5.jpg',
   ],
   'laguna-humantay-full-day': [
     '/images/lagunaab.jpg',

@@ -154,6 +154,7 @@ export type Dictionary = {
     availability: string;
     allYear: string;
     details: string;
+    detailsPackage: string;
     highlights: string;
     itinerary: string;
     includes: string;

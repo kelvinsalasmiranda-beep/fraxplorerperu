@@ -41,6 +41,7 @@ const HUMANTAY_PHOTOS = [
   '/images/web/humantay-hq-6.jpg',
   '/images/web/humantay-hq-7.jpg',
   '/images/lagunaab.jpg',
+  '/images/pexels-angel-valladares-242487480-17060841-scaled.jpg',
   '/images/83f0b9ebcd3eccc5bbacab5bcfb69e67.jpg',
   '/images/278f302b5a5ee0d82c1deb8e29a6a266.jpg',
   '/images/e53f4f0c17099254dc58c70b1309e3df.jpg',
@@ -48,15 +49,16 @@ const HUMANTAY_PHOTOS = [
 
 const CUSCO_PHOTOS = [
   '/images/web/cusco-hq-3.jpg',
-  '/images/pexels-angel-valladares-242487480-17060841-scaled.jpg',
   '/images/tours/city-tour-cusco.jpg',
-  '/images/web/cusco-2.jpg',
-  '/images/web/cusco-3.jpg',
-  '/images/web/cusco-5.jpg',
-  '/images/web/cusco-6.jpg',
   '/images/1.jpg',
   '/images/2.jpg',
   '/images/3.jpg',
+  '/images/4.jpg',
+  '/images/5.jpg',
+  '/images/web/cusco-2.jpg',
+  '/images/web/cusco-3.jpg',
+  '/images/web/cusco-6.jpg',
+  '/images/c0147acaeadf2532c8d2de8f70888baf-1.jpg',
 ];
 
 const COLORES_PHOTOS = [
@@ -273,17 +275,18 @@ export const PDF_TOUR_HERO_IMAGES: Record<string, TourHeroEntry> = {
     ],
   },
   'city-tour-medio-dia': {
-    hero: '/images/pexels-angel-valladares-242487480-17060841-scaled.jpg',
+    hero: '/images/web/cusco-hq-3.jpg',
     gallery: [
-      '/images/pexels-angel-valladares-242487480-17060841-scaled.jpg',
+      '/images/web/cusco-hq-3.jpg',
       '/images/tours/city-tour-cusco.jpg',
       '/images/1.jpg',
       '/images/2.jpg',
       '/images/3.jpg',
       '/images/4.jpg',
       '/images/5.jpg',
-      '/images/6.jpg',
-      '/images/c71ae50025b786242292dbd09e83e1f9.jpg',
+      '/images/web/cusco-2.jpg',
+      '/images/web/cusco-3.jpg',
+      '/images/web/cusco-6.jpg',
       '/images/c0147acaeadf2532c8d2de8f70888baf-1.jpg',
     ],
   },

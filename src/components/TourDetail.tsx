@@ -15,6 +15,11 @@ import SectionBadge from '@/components/ui/SectionBadge';
 import TourBookingSection from '@/components/TourBookingSection';
 import { getTourWhyBookImages } from '@/data/tour-booking-images';
 
+function isMultiDayPackage(tour: { category: string; duration: string | null }): boolean {
+  if (isSuperPackageCategory(tour.category) || /paquete|package/i.test(tour.category)) return true;
+  return /\d+\s*(D[ií]as|Days)/i.test(tour.duration || '');
+}
+
 export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
   const { t, locale } = useLanguage();
   let tour = localizeTour(rawTour, locale);
@@ -91,7 +96,7 @@ export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
       {/* Gallery strip — solo fotos del tour */}
       {gallery.length >= 2 && (
         <section className="bg-brand-dark py-4 overflow-hidden">
-          <div className="flex gap-3 px-4 overflow-x-auto scrollbar-hide">
+          <div className="flex gap-3 px-4 overflow-x-auto scrollbar-hide py-1">
             {gallery.map((img, i) => (
               <GalleryThumb key={i} src={img} alt={`${tour.title} — ${t.tour.photo} ${i + 1}`} enlargeLabel={t.tour.enlarge} onClick={() => setLightboxIndex(i)} />
             ))}
@@ -106,7 +111,7 @@ export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
             {/* Intro */}
             {(tour.intro.length > 0 || tour.detailParagraphs.length > 0) && (
               <Reveal>
-                <SectionHeading title={t.tour.details} />
+                <SectionHeading title={isMultiDayPackage(tour) ? t.tour.detailsPackage : t.tour.details} />
                 <div className="rounded-2xl bg-[#f4f9f6] border border-brand-teal/10 p-6 md:p-8 space-y-4 text-gray-600 leading-relaxed text-base shadow-[0_6px_28px_-8px_rgba(0,99,114,0.12)]">
                   {[...tour.intro, ...tour.detailParagraphs].filter((p, i, arr) => arr.indexOf(p) === i).map((p, i) => (
                     <p key={i}>{p}</p>
@@ -238,16 +243,16 @@ export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
             {gallery.length > 0 && (
               <Reveal delay={0.3}>
                 <SectionHeading title={t.tour.gallery} />
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {gallery.map((img, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setLightboxIndex(i)}
-                      className={`relative rounded-2xl overflow-hidden group text-left focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 ${i === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}
+                      className={`relative overflow-hidden rounded-2xl group text-left focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 ${i === 0 ? 'col-span-2 aspect-[16/10]' : 'aspect-[4/3]'}`}
                       aria-label={`${t.tour.photo} ${i + 1} — ${t.tour.enlarge}`}
                     >
-                      <Image src={img} alt={`${tour.title} — ${t.tour.photo} ${i + 1}`} fill className="object-cover group-hover:scale-105 transition duration-500" sizes="25vw" />
+                      <Image src={img} alt={`${tour.title} — ${t.tour.photo} ${i + 1}`} fill className="object-cover object-center group-hover:scale-105 transition duration-500" sizes="(max-width: 768px) 50vw, 33vw" />
                       <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
                         <span className="opacity-0 group-hover:opacity-100 text-white text-2xl drop-shadow-lg">🔍</span>
                       </span>
@@ -387,10 +392,10 @@ function GalleryThumb({ src, alt, onClick, enlargeLabel }: { src: string; alt: s
     <button
       type="button"
       onClick={onClick}
-      className="relative h-28 w-44 shrink-0 rounded-xl overflow-hidden group focus:outline-none focus:ring-2 focus:ring-brand-gold"
+      className="relative h-36 w-56 shrink-0 overflow-hidden rounded-2xl group focus:outline-none focus:ring-2 focus:ring-brand-gold sm:h-44 sm:w-72"
       aria-label={`${alt} — ${enlargeLabel}`}
     >
-      <Image src={src} alt={alt} fill className="object-cover group-hover:scale-110 transition duration-500" sizes="176px" />
+      <Image src={src} alt={alt} fill className="object-cover object-center group-hover:scale-110 transition duration-500" sizes="288px" />
       <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition flex items-center justify-center">
         <span className="opacity-0 group-hover:opacity-100 text-white text-xl drop-shadow">🔍</span>
       </span>

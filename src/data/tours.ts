@@ -5,7 +5,7 @@ import {
   buildCustomTourFromPdf,
   PDF_CUSTOM_TOUR_SLUGS,
 } from './tours-pdf-content';
-import { getTourHeroPath } from './tour-hero-images';
+import { getTourHero, getTourHeroPath } from './tour-hero-images';
 
 const TOUR_IMAGES = tourImagesData as Record<string, { hero: string; gallery: string[] }>;
 
@@ -71,7 +71,7 @@ const FALLBACK_HERO: Record<string, string> = {
   'lago-titicaca-desde-cusco-full-day': '/images/tours/lago-titicaca-cusco.jpg',
   'valle-sagrado-full-day': '/images/Sin-titul1-768x1024.jpg',
   'valle-sagrado-con-maras-y-moray-full-day': '/images/pexels-susan-flores-232226967-33423804-681x1024.jpg',
-  'city-tour-medio-dia': '/images/pexels-angel-valladares-242487480-17060841-scaled.jpg',
+  'city-tour-medio-dia': '/images/web/cusco-hq-3.jpg',
   'city-tour-lima-full-day': '/images/tours/city-tour-lima.jpg',
   'glaciar-qelccaya-full-day': '/images/Sin-titulo--768x1024.jpg',
   'islas-ballestas-nazca-2d-1n': '/images/frax3-768x1024.jpg',
@@ -422,8 +422,8 @@ function cleanImages(images: string[]): string[] {
 }
 
 function pickHeroImage(slug: string, rawHero: unknown, images: string[]): string {
-  const pdfHero = getTourHeroPath(slug);
-  if (pdfHero) return pdfHero;
+  const mappedHero = getTourHero(slug)?.hero ?? getTourHeroPath(slug);
+  if (mappedHero) return mappedHero;
   if (TOUR_IMAGES[slug]?.hero) return TOUR_IMAGES[slug].hero;
   if (FALLBACK_HERO[slug]) return FALLBACK_HERO[slug];
   if (typeof rawHero === 'string' && isValidTourImage(rawHero)) return rawHero;
@@ -433,6 +433,10 @@ function pickHeroImage(slug: string, rawHero: unknown, images: string[]): string
 }
 
 function pickGallery(slug: string, scraped: string[], heroImage: string): string[] {
+  const mappedHero = getTourHero(slug)?.gallery;
+  if (mappedHero?.length) {
+    return cleanImages(Array.from(new Set([heroImage, ...mappedHero])));
+  }
   const mapped = TOUR_IMAGES[slug]?.gallery;
   if (mapped?.length) {
     return cleanImages(Array.from(new Set([heroImage, ...mapped])));
