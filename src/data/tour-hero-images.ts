@@ -345,11 +345,11 @@ export const PDF_TOUR_HERO_IMAGES: Record<string, TourHeroEntry> = {
     ],
   },
   'cuatrimotos-maras-moray-medio-dia': {
-    hero: '/images/tours/cuatrimotos-maras-moray.jpg',
+    hero: '/images/web/maras-hq-9.jpg',
     gallery: [
-      '/images/tours/cuatrimotos-maras-moray.jpg',
-      '/images/tours/maras-moray-downhill.jpg',
-      '/images/pexels-susan-flores-232226967-33423804-681x1024.jpg',
+      '/images/web/maras-hq-9.jpg',
+      '/images/web/moray-hq-3.jpg',
+      '/images/web/maras-hq-10.jpg',
       '/images/Sin-titulo-1-2-838x1024.jpg',
       '/images/Sin-titulo-4-1-838x1024.jpg',
     ],
@@ -400,12 +400,13 @@ export const PDF_TOUR_HERO_IMAGES: Record<string, TourHeroEntry> = {
     ],
   },
   'cusco-valle-sagrado-6d-5n': {
-    hero: '/images/tours/cuatrimotos-maras-moray.jpg',
+    hero: '/images/1fce25411825d57efe4d5163003ddd5f-819x1024.jpg',
     gallery: [
-      '/images/tours/cuatrimotos-maras-moray.jpg',
-      '/images/lagunaab-768x1024.jpg',
       '/images/1fce25411825d57efe4d5163003ddd5f-819x1024.jpg',
       '/images/tours/valle-sagrado-incas.jpg',
+      '/images/web/maras-hq-9.jpg',
+      '/images/web/colores-hq-1.jpg',
+      '/images/web/cusco-hq-3.jpg',
     ],
   },
   'cusco-inolvidable-5d-4n': {
@@ -461,10 +462,10 @@ export const PDF_TOUR_HERO_IMAGES: Record<string, TourHeroEntry> = {
     ],
   },
   'tour-maras-moray-downhill-medio-dia': {
-    hero: '/images/tours/maras-moray-downhill.jpg',
+    hero: '/images/web/moray-hq-3.jpg',
     gallery: [
-      '/images/tours/maras-moray-downhill.jpg',
-      '/images/tours/cuatrimotos-maras-moray.jpg',
+      '/images/web/moray-hq-3.jpg',
+      '/images/web/maras-hq-9.jpg',
     ],
   },
   'taller-de-cocina-en-lima-1-dia': {

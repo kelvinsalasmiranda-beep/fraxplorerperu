@@ -91,9 +91,9 @@ const TOUR_WHY_BOOK_OVERRIDES: Record<string, string[]> = {
     '/images/pexels-marcio-arias-811024542-19988408-819x1024.jpg',
   ],
   'cuatrimotos-maras-moray-medio-dia': [
-    '/images/tours/cuatrimotos-maras-moray.jpg',
-    '/images/tours/maras-moray-downhill.jpg',
-    '/images/pexels-susan-flores-232226967-33423804-681x1024.jpg',
+    '/images/web/maras-hq-9.jpg',
+    '/images/web/moray-hq-3.jpg',
+    '/images/web/maras-hq-10.jpg',
     '/images/Sin-titulo-1-2-838x1024.jpg',
   ],
   'valle-sagrado-con-maras-y-moray-full-day': [

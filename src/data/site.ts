@@ -90,7 +90,7 @@ export const TOURS = [
     type: 'Aventura, Cultural, Natural',
     difficulty: 'Moderada',
     availability: 'Todo el año',
-    image: '/images/tours/cuatrimotos-maras-moray.jpg',
+    image: '/images/1fce25411825d57efe4d5163003ddd5f-819x1024.jpg',
     href: '/tours/cusco-valle-sagrado-6d-5n/',
   },
   {
