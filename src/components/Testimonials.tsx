@@ -13,7 +13,7 @@ import 'swiper/css/navigation';
 export default function Testimonials() {
   const { t, locale } = useLanguage();
   const ui = t.testimonialsUi;
-  const lang = locale === 'en' ? 'en' : 'es';
+  const lang = locale;
 
   return (
     <section className="relative overflow-hidden py-14 md:py-20">

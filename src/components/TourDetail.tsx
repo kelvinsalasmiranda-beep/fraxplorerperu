@@ -9,6 +9,7 @@ import { CONTACT, HERO_POSTER, HERO_VIDEO, HERO_VIDEO_HD } from '@/data/site';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeTour, tourLabelFromNav, isSuperPackageCategory } from '@/i18n/tours';
+import { pickLang } from '@/i18n';
 import Reveal from '@/components/ui/Reveal';
 import MagneticButton from '@/components/ui/MagneticButton';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -16,15 +17,15 @@ import TourBookingSection from '@/components/TourBookingSection';
 import { getTourWhyBookImages } from '@/data/tour-booking-images';
 
 function isMultiDayPackage(tour: { category: string; duration: string | null }): boolean {
-  if (isSuperPackageCategory(tour.category) || /paquete|package/i.test(tour.category)) return true;
-  return /\d+\s*(D[ií]as|Days)/i.test(tour.duration || '');
+  if (isSuperPackageCategory(tour.category) || /paquete|package|pacote/i.test(tour.category)) return true;
+  return /\d+\s*(D[ií]as|Days|Dias)/i.test(tour.duration || '');
 }
 
 export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
   const { t, locale } = useLanguage();
   let tour = localizeTour(rawTour, locale);
-  const navTitle = tourLabelFromNav(`/tours/${tour.slug}/`);
-  if (navTitle && locale === 'en') tour = { ...tour, title: navTitle };
+  const navTitle = tourLabelFromNav(`/tours/${tour.slug}/`, locale);
+  if (navTitle && locale !== 'es') tour = { ...tour, title: navTitle };
   const related = getRelatedTours(rawTour).map((r) => localizeTour(r, locale));
   const filtered = tour.images.filter((img) => !/pagos|logo|cropped-LOGO|cropped-FRAX/i.test(img));
   const unique = filtered.filter((img, i, arr) => arr.indexOf(img) === i);
@@ -325,12 +326,12 @@ export default function TourDetail({ tour: rawTour }: { tour: TourPage }) {
                 className="rounded-3xl bg-white p-6 md:p-7 shadow-[0_12px_32px_-16px_rgba(0,45,51,0.2)] ring-1 ring-black/5"
               >
                 <p className="font-display text-xl md:text-2xl text-brand-dark leading-snug">
-                  “{item.quote[locale === 'en' ? 'en' : 'es']}”
+                  “{pickLang(item.quote, locale)}”
                 </p>
                 <p className="mt-5 text-brand-gold text-lg">★★★★★</p>
                 <p className="mt-2 text-lg font-bold text-brand-dark">{item.name}</p>
                 <p className="text-base text-gray-500">
-                  {item.from[locale === 'en' ? 'en' : 'es']} · {item.tour[locale === 'en' ? 'en' : 'es']}
+                  {pickLang(item.from, locale)} · {pickLang(item.tour, locale)}
                 </p>
               </article>
             ))}

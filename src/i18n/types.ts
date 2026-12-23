@@ -1,4 +1,9 @@
-export type Locale = 'es' | 'en';
+export const LOCALES = ['es', 'pt', 'en'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export function isLocale(value: string | null | undefined): value is Locale {
+  return value === 'es' || value === 'pt' || value === 'en';
+}
 
 export type NavChild = { label: string; href: string };
 export type NavItem = { label: string; href: string; children?: NavChild[] };

@@ -12,7 +12,7 @@ import Reveal from '@/components/ui/Reveal';
 
 export default function AboutHero() {
   const { t, locale } = useLanguage();
-  const lang = locale === 'en' ? 'en' : 'es';
+  const lang = locale;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);

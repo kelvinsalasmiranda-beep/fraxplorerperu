@@ -39,7 +39,7 @@ export default function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3 md:px-6">
+    <header className="fixed inset-x-0 top-0 z-[80] px-2 pt-2 sm:px-3 sm:pt-3 md:px-6">
       {/* Top utility bar */}
       <motion.div
         initial={{ y: -20, opacity: 0 }}
@@ -211,7 +211,7 @@ export default function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-[60] lg:hidden"
+              className="fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-[90] lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -219,7 +219,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white z-[70] lg:hidden overflow-y-auto shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white z-[100] lg:hidden overflow-y-auto shadow-2xl"
             >
               <div className="flex items-center justify-between p-4 border-b">
                 <Image src="/images/cropped-FRAXPLORER-scaled-1-113x68.png" alt="Logo" width={90} height={54} />
@@ -244,7 +244,7 @@ export default function Header() {
                   <GoogleAuthMenu />
                 </div>
                 <div className="flex justify-center">
-                  <LanguageSwitcher />
+                  <LanguageSwitcher dropUp />
                 </div>
                 <a href={`https://wa.me/${CONTACT.whatsapp1}`} className="btn-primary w-full text-center">
                   {t.nav.askNow}

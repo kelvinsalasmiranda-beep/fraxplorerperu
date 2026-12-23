@@ -1,6 +1,8 @@
 import type { TourPage } from '@/data/tours';
 import type { Locale } from './types';
+import { es } from './es';
 import { en } from './en';
+import { pt } from './pt';
 import { translateText, translateLines } from './translate-text';
 
 /** English overrides for tour pages (by slug) */
@@ -584,7 +586,7 @@ export const TOUR_EN: Record<
   },
 };
 
-const SUPER_PACKAGE_CATEGORIES = new Set(['Súper Paquetes', 'SUPER PACKAGES']);
+const SUPER_PACKAGE_CATEGORIES = new Set(['Súper Paquetes', 'SUPER PACKAGES', 'SUPER PACOTES']);
 
 export function isSuperPackageCategory(category: string): boolean {
   return SUPER_PACKAGE_CATEGORIES.has(category);
@@ -593,8 +595,35 @@ export function isSuperPackageCategory(category: string): boolean {
 export function localizeTour(tour: TourPage, locale: Locale): TourPage {
   if (locale === 'es') return tour;
 
+  if (locale === 'pt') {
+    const navTitle = tourLabelFromNav(`/tours/${tour.slug}/`, 'pt');
+    return {
+      ...tour,
+      title: navTitle ?? translateTextPt(tour.title),
+      subtitle: tour.subtitle ? translateTextPt(tour.subtitle) : tour.subtitle,
+      description: translateTextPt(tour.description),
+      category: translateCategoryPt(tour.category),
+      difficulty: translateDifficultyPt(tour.difficulty),
+      duration: translateDurationPt(tour.duration),
+      tourType: translateTourTypePt(tour.tourType),
+      priceNote: tour.priceNote ? translateTextPt(tour.priceNote) : tour.priceNote,
+      intro: translateLinesPt(tour.intro),
+      detailParagraphs: translateLinesPt(tour.detailParagraphs),
+      highlights: translateLinesPt(tour.highlights),
+      includes: translateLinesPt(tour.includes),
+      excludes: translateLinesPt(tour.excludes),
+      recommendations: translateLinesPt(tour.recommendations),
+      itinerary: tour.itinerary.map((day) => ({
+        ...day,
+        day: translateTextPt(day.day),
+        title: translateTextPt(day.title),
+        content: translateTextPt(day.content),
+      })),
+    };
+  }
+
   const override = TOUR_EN[tour.slug];
-  const navTitle = tourLabelFromNav(`/tours/${tour.slug}/`);
+  const navTitle = tourLabelFromNav(`/tours/${tour.slug}/`, 'en');
 
   const base = {
     ...tour,
@@ -666,9 +695,64 @@ function translateTourType(t: string | null): string | null {
     .replace(/Naturaleza/gi, 'Nature');
 }
 
-/** Find English nav label for a tour href */
-export function tourLabelFromNav(href: string): string | null {
-  for (const item of en.nav.items) {
+function translateCategoryPt(c: string): string {
+  const map: Record<string, string> = {
+    'Súper Paquetes': 'SUPER PACOTES',
+    'Paquetes Cusco': 'PACOTES CUSCO',
+    'Cusco en un día': 'CUSCO EM UM DIA',
+    Explora: 'EXPLORA',
+    Tours: 'TOURS',
+    'Camino Inca': 'CAMINHO INCA',
+    Machupicchu: 'MACHU PICCHU',
+  };
+  return map[c] || translateTextPt(c);
+}
+
+function translateDifficultyPt(d: string | null): string | null {
+  if (!d) return d;
+  return translateTextPt(d);
+}
+
+function translateDurationPt(d: string | null): string | null {
+  if (!d) return d;
+  return translateTextPt(d);
+}
+
+function translateTourTypePt(t: string | null): string | null {
+  if (!t) return t;
+  return translateTextPt(t);
+}
+
+function translateLinesPt(lines: string[] | undefined): string[] {
+  return (lines ?? []).map(translateTextPt);
+}
+
+function translateTextPt(text: string): string {
+  return text
+    .replace(/Días/gi, 'Dias')
+    .replace(/Noches/gi, 'Noites')
+    .replace(/Día/gi, 'Dia')
+    .replace(/Noche/gi, 'Noite')
+    .replace(/Todo el año/gi, 'O ano todo')
+    .replace(/Incluye/gi, 'Inclui')
+    .replace(/No incluye/gi, 'Não inclui')
+    .replace(/Recojo/gi, 'Busca')
+    .replace(/Desayuno/gi, 'Café da manhã')
+    .replace(/Almuerzo/gi, 'Almoço')
+    .replace(/Guía profesional/gi, 'Guia profissional')
+    .replace(/Montaña de colores/gi, 'Montanha colorida')
+    .replace(/Montaña Palcoyo/gi, 'Montanha Palcoyo')
+    .replace(/Laguna Humantay/gi, 'Lagoa Humantay')
+    .replace(/Valle Sagrado/gi, 'Vale Sagrado')
+    .replace(/Camino Inca/gi, 'Caminho Inca')
+    .replace(/Islas Ballestas/gi, 'Ilhas Ballestas');
+}
+
+/** Find localized nav label for a tour href */
+export function tourLabelFromNav(href: string, locale: Locale = 'en'): string | null {
+  const dict = locale === 'pt' ? pt : locale === 'en' ? en : null;
+  if (!dict) return null;
+  for (const item of dict.nav.items) {
     for (const child of item.children || []) {
       if (child.href === href) return child.label;
     }
@@ -677,10 +761,14 @@ export function tourLabelFromNav(href: string): string | null {
 }
 
 /** Localized social video caption by id */
+function dictionaryFor(locale: Locale) {
+  if (locale === 'pt') return pt;
+  if (locale === 'en') return en;
+  return es;
+}
+
 export function socialVideoCaption(id: string, locale: Locale, fallback: string): string {
-  const dict = locale === 'en' ? en : null;
-  if (!dict) return fallback;
-  const found = dict.socialVideos.find((v) => v.id === id);
+  const found = dictionaryFor(locale).socialVideos.find((v) => v.id === id);
   return found?.caption ?? fallback;
 }
 
@@ -689,17 +777,7 @@ export function openPlatformLabel(
   platform: 'facebook' | 'tiktok' | 'local' | 'youtube' | 'instagram',
   locale: Locale
 ): string {
-  const ui = locale === 'en' ? en.videosUi : null;
-  if (!ui) {
-    const es = {
-      facebook: 'Abrir Facebook',
-      tiktok: 'Abrir TikTok',
-      local: 'Ver más',
-      youtube: 'Abrir YouTube',
-      instagram: 'Abrir Instagram',
-    };
-    return es[platform];
-  }
+  const ui = dictionaryFor(locale).videosUi;
   const map = {
     facebook: ui.openFacebook,
     tiktok: ui.openTiktok,
