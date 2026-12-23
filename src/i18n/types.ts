@@ -47,10 +47,21 @@ export type DestinationItem = {
 
 export type SocialVideoCaption = { id: string; caption: string };
 
+export type LegalSection = {
+  heading: string;
+  body: string;
+  bullets?: string[];
+  note?: string;
+};
+
 export type LegalPageContent = {
   title: string;
   intro: string;
-  sections: { heading: string; body: string }[];
+  subtitle?: string;
+  badge?: string;
+  updated?: string;
+  highlights?: string[];
+  sections: LegalSection[];
 };
 
 export type CookieCategoryCopy = { title: string; description: string };

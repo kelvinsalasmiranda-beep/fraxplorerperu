@@ -165,12 +165,71 @@ export const HOME_ES = {
     } satisfies LegalPageContent,
     terms: {
       title: 'Términos y Condiciones',
-      intro: 'Al utilizar los servicios de FRAXPLORER PERU S.A.C, usted acepta los siguientes términos y condiciones.',
+      badge: 'FraXplorer Perú · Operador turístico en Cusco',
+      subtitle:
+        'Todo lo que necesitas saber sobre reservas, cambios de fecha y cancelaciones, explicado de forma clara antes de tu viaje.',
+      updated: 'Última actualización: diciembre de 2026',
+      highlights: [
+        'Reserva con solo el 20%',
+        'Saldo al llegar a Cusco',
+        'Reserva directa por WhatsApp',
+        'Reprogramación por fuerza mayor',
+      ],
+      intro:
+        '¡Gracias por elegir FraXplorer Perú! Para garantizar la mejor experiencia y tu satisfacción con nuestros servicios, te pedimos leer atentamente estos términos y condiciones. Al realizar el adelanto de tu reserva, confirmas que has leído, comprendido y aceptado las cláusulas aquí descritas. FRAXPLORER PERU S.A.C — RUC 20614867923, licencia MINCETUR y sello Safe Travels.',
       sections: [
-        { heading: 'Reservas y pagos', body: 'Las reservas se confirman mediante el pago acordado con nuestro equipo. Los precios publicados son referenciales y pueden variar según temporada y disponibilidad. Se requiere un depósito para confirmar la reserva de tours y paquetes.' },
-        { heading: 'Cancelaciones', body: 'Las políticas de cancelación varían según el tour contratado. Consulte con nuestro equipo las condiciones específicas antes de confirmar su reserva. En caso de fuerza mayor, se evaluarán reprogramaciones o reembolsos parciales.' },
-        { heading: 'Responsabilidad', body: 'FRAXPLORER PERU S.A.C opera con licencia MINCETUR y cumple con todas las normativas de turismo en el Perú. Los participantes deben seguir las indicaciones de los guías y asumir responsabilidad por su estado de salud, especialmente en tours de altura.' },
-        { heading: 'Contacto', body: 'WhatsApp: +51 931 536 444 | Email:' },
+        {
+          heading: 'Reservas',
+          body: 'Para confirmar tu reserva solicitamos un adelanto del 20% del costo total del tour. El saldo restante (80%) se abona a tu llegada a Cusco, antes del inicio del primer servicio, en efectivo, tarjeta o PayPal (en dólares americanos).\n\nLa reserva se coordina por WhatsApp (+51 931 536 444 / +51 900 567 224), formulario web o correo fraxplorerperu@gmail.com. Los precios publicados en la web son referenciales y pueden variar según temporada y disponibilidad.\n\nUna vez recibido el adelanto, te enviamos la confirmación por WhatsApp con el tour, fecha, hora de recojo y qué llevar. Ese mensaje es tu garantía de reserva: revísalo y confírmanos que está correcto.\n\nPara tours con Machu Picchu o Camino Inca necesitamos los datos del pasaporte (nombre completo, número, nacionalidad y fecha de nacimiento) para emitir las entradas nominativas.',
+          bullets: [
+            'Adelanto del 20% para confirmar la fecha.',
+            'Saldo del 80% al llegar a Cusco, antes del primer servicio.',
+            'Pago coordinado por WhatsApp: transferencia, PayPal, tarjeta o efectivo en Cusco.',
+            'Indícanos alergias, condición médica o preferencia alimentaria para personalizar el tour.',
+          ],
+        },
+        {
+          heading: 'Tours e itinerarios',
+          body: 'Nuestros itinerarios están planificados con recojo en hotel y guías locales. El itinerario publicado es una guía referencial: por razones operativas o de seguridad puede modificarse el orden de las actividades.\n\nSi hay variaciones, reprogramaciones o cancelaciones por retrasos de tren o vuelo, conflictos sociales, mal tiempo, bloqueos de vías u otros inconvenientes causados por terceros, nos comprometemos a ayudarte a reprogramar dentro de lo que los proveedores permitan.',
+          bullets: [
+            'Clima, horarios de tren o condiciones de la ruta.',
+            'Seguridad del grupo y del guía.',
+            'Disponibilidad de entradas o cupos en Machu Picchu y Camino Inca.',
+          ],
+        },
+        {
+          heading: 'Cambios y modificaciones de fecha',
+          body: 'Somos flexibles cuando un imprevisto te impide viajar. Avísanos por WhatsApp con la mayor anticipación posible para coordinar un cambio de fecha según disponibilidad.\n\nLas entradas a Machu Picchu, Huayna Picchu y los permisos del Camino Inca son nominativas, con fecha y horario fijos. Por disposición del Ministerio de Cultura no se pueden modificar, transferir ni reembolsar. Si cambias la fecha de tu viaje, deberás adquirir nuevas entradas.',
+          note: 'Los cambios de hotel u otros servicios de terceros están sujetos a disponibilidad y a las políticas de cada proveedor.',
+        },
+        {
+          heading: 'Políticas de cancelación',
+          body: 'Las condiciones de cancelación se confirman por WhatsApp al reservar, porque dependen del tour (full day, paquete o Camino Inca).\n\nEn caso de fuerza mayor (clima, bloqueos, huelgas, enfermedad grave o pandemia) evaluamos reprogramación o reembolso parcial, descontando servicios no reembolsables ya comprados: entradas a Machu Picchu, tren, permisos del Camino Inca u hoteles no cancelables.\n\nSi cancelas por decisión personal, el adelanto cubre gestiones y servicios ya pagados a proveedores. Te enviamos el detalle por WhatsApp.',
+        },
+        {
+          heading: 'Boleto de ingreso a Machu Picchu',
+          body: 'El boleto de ingreso a Machu Picchu lo emite el Ministerio de Cultura del Perú. Es nominativo, con fecha y horario fijos, y por disposición gubernamental no es reembolsable, transferible ni reprogramable una vez emitido.\n\nEsta condición aplica también en caso de cancelación, no presentación, cambio de fecha, enfermedad, retraso de tren o vuelo, huelgas, mal tiempo o cualquier evento de fuerza mayor. Si deseas visitar Machu Picchu en otra fecha, hay que comprar un nuevo boleto.',
+        },
+        {
+          heading: 'Notas especiales sobre el Camino Inca',
+          body: 'Los permisos del Camino Inca (2D/1N y 4D/3N) y servicios asociados (porteadores, tren, entradas) se reservan y pagan al confirmar. Por política del Ministerio de Cultura no son modificables, transferibles ni reembolsables, y sus fechas no pueden cambiarse.',
+        },
+        {
+          heading: 'No presentación (no show)',
+          body: 'Si no te presentas al recojo o al tour (no show), se retiene el monto abonado. No nos hacemos responsables por no presentación por retraso de vuelo u otras causas ajenas a FraXplorer.\n\nNo respondemos por pérdida de equipaje, accidentes, gastos imprevistos o servicios de terceros fuera de nuestro control. Si no asistes por una emergencia, te ayudamos con un certificado para tu seguro de viaje.',
+        },
+        {
+          heading: 'Retiro voluntario del tour',
+          body: 'Si una vez iniciado el tour decides no continuar, no hay devolución de los días o servicios no utilizados (hotel, tren, comidas, guía, transporte o entradas), porque ya están reservados y pagados. Los gastos extra de tu regreso corren por tu cuenta.\n\nSi te retiras por salud o emergencia, nuestro equipo te ayuda a coordinar el retorno y te entrega un certificado para el seguro.',
+        },
+        {
+          heading: 'Seguro de viaje',
+          body: 'Como varios servicios no son reembolsables, te recomendamos contratar un seguro de viaje que cubra cancelaciones, gastos médicos e imprevistos. Es la mejor forma de proteger tu inversión ante eventos fuera de nuestro control.',
+        },
+        {
+          heading: 'Aceptación de los términos',
+          body: 'Al efectuar el adelanto de tu reserva, declaras haber leído, comprendido y aceptado estos Términos y Condiciones, que forman parte del servicio contratado con FRAXPLORER PERU S.A.C.\n\nOficina: AH. Tierra Prometida V-14, Cusco. Horario: lunes a sábado 09:00–13:00 y 15:00–19:00. WhatsApp: +51 931 536 444 y +51 900 567 224. Email:',
+        },
       ],
     } satisfies LegalPageContent,
   },
@@ -306,12 +365,71 @@ export const HOME_EN = {
     } satisfies LegalPageContent,
     terms: {
       title: 'Terms & Conditions',
-      intro: 'By using the services of FRAXPLORER PERU S.A.C, you accept the following terms and conditions.',
+      badge: 'FraXplorer Peru · Tour operator in Cusco',
+      subtitle:
+        'Everything you need to know about bookings, date changes and cancellations, explained clearly before your trip.',
+      updated: 'Last updated: December 2026',
+      highlights: [
+        'Book with only 20%',
+        'Balance on arrival in Cusco',
+        'Direct booking on WhatsApp',
+        'Rescheduling for force majeure',
+      ],
+      intro:
+        'Thank you for choosing FraXplorer Peru! To guarantee the best experience, please read these terms and conditions carefully. By paying the booking deposit you confirm that you have read, understood and accepted the clauses below. FRAXPLORER PERU S.A.C — RUC 20614867923, MINCETUR license and Safe Travels seal.',
       sections: [
-        { heading: 'Bookings and payments', body: 'Bookings are confirmed upon payment agreed with our team. Published prices are reference only and may vary by season and availability. A deposit is required to confirm tour and package bookings.' },
-        { heading: 'Cancellations', body: 'Cancellation policies vary depending on the tour booked. Consult our team for specific conditions before confirming your booking. In case of force majeure, rescheduling or partial refunds will be evaluated.' },
-        { heading: 'Liability', body: 'FRAXPLORER PERU S.A.C operates with a MINCETUR license and complies with all tourism regulations in Peru. Participants must follow guide instructions and take responsibility for their health, especially on high-altitude tours.' },
-        { heading: 'Contact', body: 'WhatsApp: +51 931 536 444 | Email:' },
+        {
+          heading: 'Bookings',
+          body: 'To confirm your booking we request a 20% deposit of the total tour cost. The remaining 80% is paid on arrival in Cusco, before the first service, in cash, card or PayPal (US dollars).\n\nBookings are arranged on WhatsApp (+51 931 536 444 / +51 900 567 224), via the website form or email fraxplorerperu@gmail.com. Published prices are reference only and may vary by season and availability.\n\nOnce the deposit is received we send WhatsApp confirmation with the tour, date, pick-up time and what to bring. That message is your booking guarantee — please check it and confirm it is correct.\n\nFor Machu Picchu or Inca Trail tours we need passport details (full name, number, nationality and date of birth) to issue named tickets.',
+          bullets: [
+            '20% deposit to lock your date.',
+            '80% balance on arrival in Cusco, before the first service.',
+            'Payment coordinated on WhatsApp: bank transfer, PayPal, card or cash in Cusco.',
+            'Tell us about allergies, medical conditions or food preferences so we can tailor the tour.',
+          ],
+        },
+        {
+          heading: 'Tours and itineraries',
+          body: 'Itineraries are planned with hotel pick-up and local guides. The published itinerary is a reference guide: the order of activities may change for operational or safety reasons.\n\nIf activities are varied, rescheduled or cancelled due to train or flight delays, social unrest, bad weather, road blockades or other issues caused by third parties, we will help you reschedule within what suppliers allow.',
+          bullets: [
+            'Weather, train schedules or trail conditions.',
+            'Group and guide safety.',
+            'Availability of Machu Picchu tickets or Inca Trail permits.',
+          ],
+        },
+        {
+          heading: 'Date changes',
+          body: 'We are flexible when something unexpected stops you from travelling. Message us on WhatsApp as early as possible so we can move the date subject to availability.\n\nMachu Picchu, Huayna Picchu and Inca Trail tickets are named, with a fixed date and time. By Ministry of Culture rules they cannot be changed, transferred or refunded. If you change your travel date you must buy new tickets.',
+          note: 'Hotel or other third-party changes depend on each supplier’s availability and policies.',
+        },
+        {
+          heading: 'Cancellation policy',
+          body: 'Cancellation conditions are confirmed on WhatsApp when you book, because they depend on the tour (full day, package or Inca Trail).\n\nIn case of force majeure (weather, blockades, strikes, serious illness or pandemic) we evaluate rescheduling or a partial refund, deducting non-refundable services already purchased: Machu Picchu tickets, train, Inca Trail permits or non-cancellable hotels.\n\nIf you cancel for personal reasons, the deposit covers handling and services already paid to suppliers. We send the breakdown on WhatsApp.',
+        },
+        {
+          heading: 'Machu Picchu entrance ticket',
+          body: 'The Machu Picchu ticket is issued by Peru’s Ministry of Culture. It is named, with a fixed date and time, and by government rule is not refundable, transferable or rebookable once issued.\n\nThis applies to cancellation, no-show, date change, illness, train or flight delay, strikes, bad weather or any force majeure. To visit Machu Picchu on another date you must buy a new ticket.',
+        },
+        {
+          heading: 'Special notes on the Inca Trail',
+          body: 'Inca Trail permits (2D/1N and 4D/3N) and related services (porters, train, tickets) are reserved and paid when you confirm. By Ministry of Culture policy they cannot be changed, transferred or refunded, and dates cannot be moved.',
+        },
+        {
+          heading: 'No-show',
+          body: 'If you miss pick-up or the tour (no-show), the amount paid is retained. We are not responsible for no-shows caused by flight delays or other issues outside FraXplorer.\n\nWe are not liable for lost luggage, accidents, unexpected expenses or third-party services outside our control. If you miss the tour due to an emergency, we can provide a certificate for your travel insurance.',
+        },
+        {
+          heading: 'Leaving the tour early',
+          body: 'If you decide not to continue once the tour has started, unused days or services (hotel, train, meals, guide, transport or tickets) are not refunded because they are already reserved and paid. Extra costs to return are on you.\n\nIf you leave for health or emergency reasons, our team will help coordinate your return and issue a certificate for insurance.',
+        },
+        {
+          heading: 'Travel insurance',
+          body: 'Because several services are non-refundable, we strongly recommend travel insurance covering cancellations, medical costs and unexpected events. It is the best way to protect your investment against events outside our control.',
+        },
+        {
+          heading: 'Acceptance of terms',
+          body: 'By paying the booking deposit you declare that you have read, understood and accepted these Terms & Conditions, which form part of the service contracted with FRAXPLORER PERU S.A.C.\n\nOffice: AH. Tierra Prometida V-14, Cusco. Hours: Monday–Saturday 09:00–13:00 and 15:00–19:00. WhatsApp: +51 931 536 444 and +51 900 567 224. Email:',
+        },
       ],
     } satisfies LegalPageContent,
   },
@@ -447,12 +565,71 @@ export const HOME_PT = {
     } satisfies LegalPageContent,
     terms: {
       title: 'Termos e Condições',
-      intro: 'Ao utilizar os serviços da FRAXPLORER PERU S.A.C, você aceita os seguintes termos e condições.',
+      badge: 'FraXplorer Peru · Operadora de turismo em Cusco',
+      subtitle:
+        'Tudo o que você precisa saber sobre reservas, mudanças de data e cancelamentos, explicado com clareza antes da viagem.',
+      updated: 'Última atualização: dezembro de 2026',
+      highlights: [
+        'Reserve com apenas 20%',
+        'Saldo ao chegar a Cusco',
+        'Reserva direta pelo WhatsApp',
+        'Reprogramação por força maior',
+      ],
+      intro:
+        'Obrigado por escolher a FraXplorer Peru! Para garantir a melhor experiência, pedimos que leia atentamente estes termos e condições. Ao pagar o sinal da reserva, você confirma que leu, compreendeu e aceitou as cláusulas abaixo. FRAXPLORER PERU S.A.C — RUC 20614867923, licença MINCETUR e selo Safe Travels.',
       sections: [
-        { heading: 'Reservas e pagamentos', body: 'As reservas são confirmadas mediante o pagamento acordado com nossa equipe. Os preços publicados são referenciais e podem variar conforme temporada e disponibilidade. É necessário um depósito para confirmar a reserva de tours e pacotes.' },
-        { heading: 'Cancelamentos', body: 'As políticas de cancelamento variam conforme o tour contratado. Consulte nossa equipe as condições específicas antes de confirmar. Em caso de força maior, serão avaliadas reagendamentos ou reembolsos parciais.' },
-        { heading: 'Responsabilidade', body: 'A FRAXPLORER PERU S.A.C opera com licença MINCETUR e cumpre todas as normas de turismo no Peru. Os participantes devem seguir as indicações dos guias e assumir responsabilidade por sua saúde, especialmente em tours de altitude.' },
-        { heading: 'Contato', body: 'WhatsApp: +51 931 536 444 | Email:' },
+        {
+          heading: 'Reservas',
+          body: 'Para confirmar sua reserva solicitamos um sinal de 20% do valor total do tour. O saldo restante (80%) é pago na sua chegada a Cusco, antes do primeiro serviço, em dinheiro, cartão ou PayPal (dólares americanos).\n\nA reserva é combinada pelo WhatsApp (+51 931 536 444 / +51 900 567 224), formulário do site ou e-mail fraxplorerperu@gmail.com. Os preços publicados são referenciais e podem variar conforme temporada e disponibilidade.\n\nDepois de receber o sinal, enviamos a confirmação pelo WhatsApp com o tour, data, horário de busca e o que levar. Essa mensagem é a garantia da reserva: revise e confirme que está correta.\n\nPara tours com Machu Picchu ou Caminho Inca precisamos dos dados do passaporte (nome completo, número, nacionalidade e data de nascimento) para emitir as entradas nominais.',
+          bullets: [
+            'Sinal de 20% para confirmar a data.',
+            'Saldo de 80% ao chegar a Cusco, antes do primeiro serviço.',
+            'Pagamento combinado pelo WhatsApp: transferência, PayPal, cartão ou dinheiro em Cusco.',
+            'Informe alergias, condição médica ou preferência alimentar para personalizar o tour.',
+          ],
+        },
+        {
+          heading: 'Tours e itinerários',
+          body: 'Nossos itinerários são planejados com busca no hotel e guias locais. O itinerário publicado é uma guia referencial: por razões operacionais ou de segurança a ordem das atividades pode mudar.\n\nSe houver variações, reprogramações ou cancelamentos por atraso de trem ou voo, conflitos sociais, mau tempo, bloqueio de estradas ou outros inconvenientes causados por terceiros, ajudamos a reprogramar dentro do que os fornecedores permitirem.',
+          bullets: [
+            'Clima, horários de trem ou condições da rota.',
+            'Segurança do grupo e do guia.',
+            'Disponibilidade de entradas ou vagas em Machu Picchu e Caminho Inca.',
+          ],
+        },
+        {
+          heading: 'Mudanças de data',
+          body: 'Somos flexíveis quando um imprevisto impede a viagem. Avise pelo WhatsApp com a maior antecedência possível para combinarmos uma nova data conforme disponibilidade.\n\nAs entradas de Machu Picchu, Huayna Picchu e os permisos do Caminho Inca são nominais, com data e horário fixos. Por determinação do Ministério da Cultura não podem ser alterados, transferidos nem reembolsados. Se você mudar a data da viagem, precisará comprar novas entradas.',
+          note: 'Mudanças de hotel ou outros serviços de terceiros dependem da disponibilidade e das políticas de cada fornecedor.',
+        },
+        {
+          heading: 'Política de cancelamento',
+          body: 'As condições de cancelamento são confirmadas pelo WhatsApp na reserva, porque dependem do tour (full day, pacote ou Caminho Inca).\n\nEm caso de força maior (clima, bloqueios, greves, doença grave ou pandemia) avaliamos reprogramação ou reembolso parcial, descontando serviços não reembolsáveis já comprados: entradas de Machu Picchu, trem, permisos do Caminho Inca ou hotéis não canceláveis.\n\nSe cancelar por decisão pessoal, o sinal cobre gestões e serviços já pagos aos fornecedores. Enviamos o detalhe pelo WhatsApp.',
+        },
+        {
+          heading: 'Ingresso de Machu Picchu',
+          body: 'O ingresso de Machu Picchu é emitido pelo Ministério da Cultura do Peru. É nominal, com data e horário fixos, e por regra governamental não é reembolsável, transferível nem reprogramável depois de emitido.\n\nIsso vale também em caso de cancelamento, não comparecimento, mudança de data, doença, atraso de trem ou voo, greves, mau tempo ou qualquer força maior. Para visitar Machu Picchu em outra data é preciso comprar um novo ingresso.',
+        },
+        {
+          heading: 'Notas especiais sobre o Caminho Inca',
+          body: 'Os permisos do Caminho Inca (2D/1N e 4D/3N) e serviços associados (carregadores, trem, entradas) são reservados e pagos na confirmação. Por política do Ministério da Cultura não são modificáveis, transferíveis nem reembolsáveis, e as datas não podem ser alteradas.',
+        },
+        {
+          heading: 'Não comparecimento (no show)',
+          body: 'Se você não aparecer na busca ou no tour (no show), o valor pago é retido. Não nos responsabilizamos por não comparecimento por atraso de voo ou outras causas alheias à FraXplorer.\n\nNão respondemos por perda de bagagem, acidentes, gastos imprevistos ou serviços de terceiros fora do nosso controle. Se faltar por uma emergência, ajudamos com um certificado para o seguro viagem.',
+        },
+        {
+          heading: 'Saída voluntária do tour',
+          body: 'Se depois de iniciado o tour você decidir não continuar, não há devolução dos dias ou serviços não utilizados (hotel, trem, refeições, guia, transporte ou entradas), porque já estão reservados e pagos. Os gastos extras da volta correm por sua conta.\n\nSe sair por saúde ou emergência, nossa equipe ajuda a coordenar o retorno e entrega um certificado para o seguro.',
+        },
+        {
+          heading: 'Seguro viagem',
+          body: 'Como vários serviços não são reembolsáveis, recomendamos contratar um seguro viagem que cubra cancelamentos, gastos médicos e imprevistos. É a melhor forma de proteger seu investimento diante de eventos fora do nosso controle.',
+        },
+        {
+          heading: 'Aceitação dos termos',
+          body: 'Ao pagar o sinal da reserva, você declara ter lido, compreendido e aceitado estes Termos e Condições, que fazem parte do serviço contratado com a FRAXPLORER PERU S.A.C.\n\nEscritório: AH. Tierra Prometida V-14, Cusco. Horário: segunda a sábado 09:00–13:00 e 15:00–19:00. WhatsApp: +51 931 536 444 e +51 900 567 224. E-mail:',
+        },
       ],
     } satisfies LegalPageContent,
   },
