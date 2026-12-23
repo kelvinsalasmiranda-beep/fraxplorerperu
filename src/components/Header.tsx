@@ -186,6 +186,12 @@ export default function Header() {
             </div>
             <LanguageSwitcher />
             <Link
+              href="/personaliza-tu-viaje/"
+              className="hidden lg:inline-flex whitespace-nowrap rounded-full bg-brand-teal px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm hover:bg-brand-accent"
+            >
+              {t.nav.customTrip}
+            </Link>
+            <Link
               href="/sobre-nosotros/"
               className="hidden md:inline-flex text-xs font-semibold text-brand-dark hover:text-brand-accent transition px-3"
             >
@@ -232,9 +238,16 @@ export default function Header() {
                   <MobileNavItem key={item.label} item={item} onClose={() => setMobileOpen(false)} />
                 ))}
                 <Link
+                  href="/personaliza-tu-viaje/"
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-3 text-sm font-bold uppercase text-brand-teal border-t border-gray-100 mt-2"
+                >
+                  {t.nav.customTrip}
+                </Link>
+                <Link
                   href="/sobre-nosotros/"
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-sm font-bold uppercase text-brand-accent border-t border-gray-100 mt-2"
+                  className="block py-3 text-sm font-bold uppercase text-brand-accent"
                 >
                   {t.nav.about}
                 </Link>

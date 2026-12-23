@@ -87,6 +87,7 @@ export type Dictionary = {
   nav: {
     askNow: string;
     about: string;
+    customTrip: string;
     openMenu: string;
     closeMenu: string;
     loginWithGoogle: string;
@@ -309,6 +310,49 @@ export type Dictionary = {
   socialVideos: SocialVideoCaption[];
   pages: { privacy: LegalPageContent; terms: LegalPageContent };
   whatsapp: { greeting: string; help: string; label: string };
+  customTrip: {
+    title: string;
+    subtitle: string;
+    notes: string;
+    tripSection: string;
+    destLabel: string;
+    destinations: string[];
+    travelersLabel: string;
+    travelers: { value: string; label: string }[];
+    durationLabel: string;
+    durations: { value: string; label: string }[];
+    monthLabel: string;
+    months: { value: string; label: string }[];
+    hotelLabel: string;
+    hotels: { value: string; label: string }[];
+    messageLabel: string;
+    messagePlaceholder: string;
+    contactSection: string;
+    nameLabel: string;
+    whatsappLabel: string;
+    emailLabel: string;
+    submit: string;
+    errorDest: string;
+    errorName: string;
+    errorWhatsapp: string;
+    waTitle: string;
+    waAsk: string;
+    waColField: string;
+    waColValue: string;
+    waFields: {
+      dest: string;
+      travelers: string;
+      duration: string;
+      month: string;
+      hotel: string;
+      name: string;
+      whatsapp: string;
+      email: string;
+      message: string;
+      date: string;
+      source: string;
+    };
+  };
 };
 
 export type BookingBenefitIconId =

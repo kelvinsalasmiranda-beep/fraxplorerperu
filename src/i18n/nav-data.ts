@@ -3,6 +3,7 @@ export const NAV_HREFS = {
   home: '/',
   privacy: '/politicas-privacidad/',
   terms: '/terminos-condiciones/',
+  customTrip: '/personaliza-tu-viaje/',
   about: '/sobre-nosotros/',
   cuscoDay: '#',
   packages: '#',
